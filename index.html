@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my love · open your letter</title>
+    <!-- fonts & style for both launcher and letter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;600;700&family=Great+Vibes&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* reset & base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* softer, more lovely gradient – cotton candy to rosy */
+            background: linear-gradient(145deg, #fad0c4 0%, #ffd1d1 30%, #f3a7b3 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+        /* hidden class to toggle pages */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ---------- LOVELY BACKGROUND FLOATING ELEMENTS (enhanced) ---------- */
+        .lovely-mist {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.7;
+        }
+        .lovely-mist span {
+            position: absolute;
+            font-size: 2.2rem;
+            animation: floatLovely 18s infinite ease-in-out;
+            filter: drop-shadow(0 0 6px rgba(255, 200, 220, 0.8));
+            color: #ffb7c5;
+            text-shadow: 0 0 15px #ff99aa, 0 0 30px #ffe0f0;
+        }
+        /* many different romantic icons */
+        @keyframes floatLovely {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0.4; }
+            50% { opacity: 1; transform: translateY(50vh) rotate(180deg) scale(1.2); }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(0.6); opacity: 0; }
+        }
+        /* softer gradient overlay to enhance loveliness */
+        .lovely-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 240, 245, 0.3) 0%, rgba(255, 210, 220, 0.1) 80%);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        /* ---------- LAUNCHER PAGE (page1) ---------- */
+        #page1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 245, 235, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 80px 30px 80px 30px;
+            box-shadow: 0 40px 60px #1f0b0b, 0 0 0 6px #fecab0, 0 0 0 12px #ac4e3e80;
+            padding: 3rem 2rem;
+            border: 3px solid #ffe8dc;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .heart-lid {
+            font-size: 6rem;
+            line-height: 1;
+            filter: drop-shadow(0 10px 8px #b14242);
+            margin-bottom: 1rem;
+            animation: pulseHeart 2s infinite ease-in-out;
+        }
+        @keyframes pulseHeart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 20px #ff8899; }
+        }
+        .lid-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #ac3f30;
+            text-shadow: 2px 2px 0 #ffded0;
+            margin: 0.2rem 0 0.5rem;
+        }
+        .lid-sub {
+            font-size: 1.5rem;
+            font-weight: 500;
+            background: #fcdac9;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            color: #4f2a22;
+            display: inline-block;
+            margin: 1rem 0 2rem;
+            border: 3px solid #fff6ec;
+        }
+        .open-btn {
+            background: #e6765d;
+            border: none;
+            font-size: 2.5rem;
+            font-weight: 700;
+            padding: 1.2rem 3.5rem;
+            border-radius: 60px;
+            color: #fff9f0;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #863829, 0 10px 30px #ff9f88;
+            transition: 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid #ffeadd;
+            margin: 1rem 0;
+        }
+        .open-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #863829, 0 10px 20px #ff9f88;
+        }
+        .tiny-note {
+            font-size: 1.2rem;
+            color: #8d5446;
+            background: #f7e3d7;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+        }
+
+        /* ---------- LETTER PAGE (page2) ---------- */
+        #page2 {
+            width: 100%;
+            max-width: 1000px;
+            background: transparent;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn { 0%{opacity:0;} 100%{opacity:1;} }
+
+        .letter-card {
+            background: rgba(255, 250, 240, 0.98);
+            backdrop-filter: blur(6px);
+            border-radius: 48px 24px 56px 24px;
+            box-shadow: 0 40px 60px -15px #1a0707, 0 0 0 4px #fdd4c0, 0 0 0 10px #a1413b80;
+            padding: 2.8rem 2.5rem;
+            border: 2px solid #fbe3d5;
+        }
+
+        .date-stamp {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a14d42;
+            background: #fbeae2;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            margin-bottom: 1.6rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border: 2px solid #fff0e6;
+        }
+        .date-stamp span {
+            background: #ffe3d6;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #712e23;
+        }
+
+        .angel-greeting {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            color: #b13d3d;
+            text-align: center;
+            line-height: 1.2;
+            margin: 0 0 0.2rem;
+            text-shadow: 2px 2px 0 #ffd9c9, 6px 6px 0 rgba(180, 70, 60, 0.25);
+        }
+        .sub-name {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #75382b;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .sub-name span { font-size: 3rem; }
+
+        /* ---------- IMAGE PLACEHOLDERS SECTION ---------- */
+        .memory-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
+        }
+        .image-frame {
+            flex: 1 1 160px;
+            max-width: 200px;
+            background: #fce6db;
+            border-radius: 30px 12px 30px 12px;
+            box-shadow: 0 12px 15px -8px #b16e5d, inset 0 0 0 3px #fff6f0;
+            padding: 1rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .image-frame:hover {
+            transform: scale(1.02);
+            background: #ffded1;
+        }
+        /* custom image styling (already inline but fallback) */
+        .image-frame img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50% 20% 50% 20%;
+            box-shadow: 0 6px 0 #b67a6a;
+            margin-bottom: 0.6rem;
+        }
+        .image-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #712e23;
+            background: #fff3ea;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            border: 2px dashed #f1a792;
+        }
+        .image-note {
+            font-size: 0.9rem;
+            color: #996853;
+            margin-top: 0.3rem;
+        }
+        /* hint for replacing with real images (can be removed) */
+        .image-replace-hint {
+            text-align: center;
+            font-size: 1rem;
+            background: #ffede3;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin: 1rem 0 1.8rem;
+            color: #864b3a;
+            border: 2px dotted #e69d89;
+        }
+        .image-replace-hint code {
+            background: #f7cfc0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .love-message {
+            background: rgba(255, 240, 230, 0.7);
+            border-radius: 40px 16px 40px 16px;
+            padding: 2rem 2.2rem;
+            margin: 2rem 0 1.2rem;
+            box-shadow: inset 0 0 0 2px #fffcf5, 0 12px 18px -12px #773d31;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #332018;
+            font-weight: 500;
+            text-align: justify;       /* JUSTIFIED TEXT ADDED HERE */
+            text-justify: inter-word;  /* improves spacing for clean edges */
+        }
+        .love-message p { margin-bottom: 1.4rem; }
+        .love-message p:last-child { margin-bottom: 0; }
+        .love-message i { font-family: 'Playfair Display', serif; color: #b24936; font-size: 1.3rem; }
+        .highlight {
+            background: #fff1e4;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #a33628;
+            display: inline-block;
+        }
+        .nepali-line {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #a53f2b;
+            background: #ffe6d9;
+            padding: 0.3rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 0.8rem 0;
+            border: 2px dashed #ffaaa2;
+        }
+        .proposal-box {
+            border-left: 8px solid #d65f4c;
+            background: #fceedf;
+            padding: 1.5rem 1.8rem;
+            border-radius: 30px 8px 30px 8px;
+            margin: 2rem 0 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #2d1b16;
+            text-align: center;
+            box-shadow: 0 6px 0 #aa5042;
+        }
+        .proposal-box span {
+            font-size: 2rem;
+            display: block;
+            margin-top: 0.5rem;
+            color: #c7452b;
+        }
+
+        .emoji-shower {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.9rem;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: #ac4e3e;
+            text-align: right;
+            margin-top: 2rem;
+            border-top: 2px solid #fec4b0;
+            padding-top: 1rem;
+            padding-right: 0.8rem;
+        }
+        .signature small {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.2rem;
+            color: #7f5347;
+            margin-left: 1rem;
+        }
+
+        .heart-footer {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* back button */
+        .back-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 0.5rem;
+        }
+        .back-btn {
+            background: #c7816e;
+            border: none;
+            font-size: 1.6rem;
+            font-weight: 600;
+            padding: 0.8rem 3rem;
+            border-radius: 50px;
+            color: #2d140e;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #773d31;
+            transition: 0.1s;
+            border: 2px solid #fad7c8;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .back-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #773d31;
+        }
+
+        @media (max-width: 600px) {
+            #page1 { padding: 2rem 1rem; }
+            .lid-title { font-size: 3rem; }
+            .open-btn { font-size: 1.8rem; padding: 1rem 2rem; }
+            .letter-card { padding: 1.5rem; }
+            .angel-greeting { font-size: 3rem; }
+            .image-frame { max-width: 140px; }
+            .love-message { text-align: left; } /* mobile: left align for readability */
+        }
+    </style>
+</head>
+<body>
+    <!-- ENHANCED LOVELY BACKGROUND: more floating romantic icons -->
+    <div class="lovely-mist">
+        <!-- hearts in many shades -->
+        <span style="left: 2%; animation-duration: 21s; font-size: 2.5rem;">💖</span>
+        <span style="left: 8%; animation-duration: 19s; font-size: 2rem; color: #ffb3ba;">💕</span>
+        <span style="left: 15%; animation-duration: 24s; font-size: 3rem; color: #ffccdd;">🌸</span>
+        <span style="left: 22%; animation-duration: 17s; font-size: 2.2rem; color: #ffdae5;">✨</span>
+        <span style="left: 30%; animation-duration: 26s; font-size: 2.8rem; color: #fbb9c0;">💗</span>
+        <span style="left: 38%; animation-duration: 15s; font-size: 2.4rem; color: #ffc2d1;">🌹</span>
+        <span style="left: 45%; animation-duration: 22s; font-size: 3.2rem; color: #ffb2c5;">💓</span>
+        <span style="left: 52%; animation-duration: 18s; font-size: 2.1rem; color: #f9c7d3;">💘</span>
+        <span style="left: 60%; animation-duration: 28s; font-size: 2.6rem; color: #ffc0cb;">💝</span>
+        <span style="left: 68%; animation-duration: 20s; font-size: 3rem; color: #ffb7c5;">💖</span>
+        <span style="left: 75%; animation-duration: 23s; font-size: 2.3rem; color: #fec5d7;">💞</span>
+        <span style="left: 82%; animation-duration: 16s; font-size: 2.7rem; color: #ffb3c6;">💟</span>
+        <span style="left: 90%; animation-duration: 25s; font-size: 2.9rem; color: #ffc1cc;">😘</span>
+        <span style="left: 96%; animation-duration: 14s; font-size: 2rem; color: #ffb9c9;">🎂</span>
+        <!-- additional flowers and sparkles -->
+        <span style="left: 12%; animation-duration: 27s; font-size: 2.2rem; color: #f8c3cd;">🌼</span>
+        <span style="left: 48%; animation-duration: 29s; font-size: 2.5rem; color: #ffb2b2;">🌷</span>
+        <span style="left: 72%; animation-duration: 18s; font-size: 2.8rem; color: #ffc6d9;">💫</span>
+        <span style="left: 88%; animation-duration: 22s; font-size: 2rem; color: #ffc2c2;">⭐</span>
+    </div>
+    <!-- soft radial overlay to blend -->
+    <div class="lovely-overlay"></div>
+
+    <!-- PAGE 1 – the invitation / letter box -->
+    <div id="page1">
+        <div class="heart-lid">💌💖</div>
+        <h1 class="lid-title">a letter for you</h1>
+        <div class="lid-sub">🔔 4 March 2026 · 12 A.M.</div>
+        <button class="open-btn" id="openLetterBtn">📬 open my heart <span>💝</span></button>
+        <div class="tiny-note">✨ click & read the words I wrote for you ✨</div>
+        <div style="margin-top: 2.5rem; font-size: 1.3rem; color: #a56656;">— for my love, my panda —</div>
+    </div>
+
+    <!-- PAGE 2 – the full birthday letter (hidden initially) with IMAGE PLACEHOLDERS -->
+    <div id="page2" class="hidden">
+        <main class="letter-card">
+            <!-- exact date and time info -->
+            <div class="date-stamp">
+                <span>🔔 12 A.M. 4 March 2026</span>
+                <span>2082/11/20</span>
+                <span>✨ the day the world brightened</span>
+            </div>
+
+            <!-- angel arrived -->
+            <div class="angel-greeting">💫 an angel descended 💫</div>
+            <div class="sub-name"><span>👼</span> HAPPY BIRTHDAY MY LOVE <span>👼</span></div>
+
+            <!-- images with your file names (keep your own images in same folder) -->
+            <div class="memory-images">
+                <!-- placeholder 1 - replace with your favourite couple photo -->
+                <div class="image-frame">
+                    <img src="couple.jpeg" alt="Us on the beach">
+                    <span class="image-label">US</span>
+                </div>
+                <!-- placeholder 2 - replace with a sweet memory -->
+                <div class="image-frame">
+                    <img src="memory.jpg" alt="Sweet memory">
+                    <span class="image-label">Memory</span>
+                </div>
+                <!-- placeholder 3 - replace with a picture that makes you smile -->
+                <div class="image-frame">
+                    <img src="smile.jpg" alt="Your smile">
+                    <span class="image-label">Your Smile</span>
+                </div>
+                <!-- placeholder 4 - extra frame for a special moment -->
+                <div class="image-frame">
+                    <img src="special.jpg" alt="Special moment">
+                    <span class="image-label">Special</span>
+                </div>
+            </div>
+
+            <!-- the entire heartfelt message, now fully justified -->
+            <div class="love-message">
+                <p><strong>Ting Tong!! 🔔🔔</strong><br>It's 12 A.M. of 4 March 2026 (2082/11/20). The day the world became a little brighter, a little more beautiful. It's the day an angel descended from heaven to earth.<br><span class="highlight">HAPPY BIRTHDAY TO YOU, MY LOVE! 💖💖💝💝</span></p>
+                <p>On this day, I don't just celebrate the day you were born, but I celebrate the amazing person you are and the incredible impact you've had on my life. May god bless you endlessly, fulfill your every wish, and grant you immense success in every field you choose to explore. I pray that no obstacles or problems ever stand between you and your dreams. Keep smiling always, for your smile is the sunshine that lights up my world. 😊😊😊😊😊😊</p>
+                <p>I am so incredibly glad to have a person like you in my life. You are my confidant, my cheerleader, and my safe space. Thank you for being the one I get to share my happiness, joy, sorrows, and everything in between with, especially in my most crucial times. I would like to thank god every single day for sending such a beautiful soul to earth and for orchestrating the fate that made our paths cross.</p>
+                <p>Thank you, my Love, for standing by me in every single situation life throws our way. I feel unbelievably lucky to have you. Thank you for your patience and for always trying to understand me, even when I'm difficult. And thank you, most of all, for guiding me, for being my light in the dark, and for making me a better person. I owe you so much. 💕💕💕💕</p>
+                <p>Once again, <strong>HAPPY BIRTHDAY TO YOU, MOTU! 🎉🎉🎉🎉🎉</strong> Sending you lots and lots of love and wishes to make your special day feel as extraordinary as you are to me. 💝💝💝💝💖💖💖💖🎂🎂🎂🎂</p>
+                <p>I love you so much, mero panda. 😘😘😘😘 I might not be able to give you a material gift as expensive as others can today, but I promise you this from the bottom of my heart: you will always have my endless love, respect, and unwavering support. I will never let you feel alone. That is my solemn promise to you. I had poured my heart out to you in my first birthday wish, hoping you could feel the depth of my emotions in that moment. And seeing how much you love me in return, feeling that love every day, makes me the happiest person in the world. 💕💕😘😘😘😘</p>
+                <div class="nepali-line">Janma din ko mero maya laii dherai dherai subhakamana! 💕💕💕💕💕</div>
+                <p>Always keep that beautiful smile on your face; I never want to see a single tear in your eyes or any sorrow touch your heart. I'll do everything I can to protect your happiness. And starting now, I promise to take better care of my little baby (mero baccha). I'll try my best not to be careless, so I never have to scold you for being sick again. Your health and happiness are my priority, mero panda. 😘😘😘😘😘😘😘😘</p>
+                <p>Once again, <i>MANY, MANY HAPPY RETURNS OF THE DAY, my lovely future wife.</i> 😘😘😘😘❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹💖💖💖💖💖💖💖💖💖</p>
+                <p style="font-size:1.4rem; font-weight:700; text-align:center;">I love you. Forever and always.</p>
+            </div>
+
+            <!-- proposal part -->
+            <div class="proposal-box">
+                “Before you, I was just living. After you, I started truly feeling alive. You became my strength, my guide, and my safest place. I don't want a life where you are just a part of it; I want a life where you are the center of it. Will you be my partner for life and let me be yours?”
+                <span>💍💖</span>
+            </div>
+
+            <!-- emoji shower -->
+            <div class="emoji-shower">
+                <span>💖</span><span>💝</span><span>💕</span><span>😊</span><span>😘</span><span>🎉</span><span>🎂</span><span>❤️‍🩹</span><span>💗</span><span>😘</span><span>💞</span><span>🎈</span><span>👼</span><span>🔔</span>
+            </div>
+
+            <!-- signature line -->
+            <div class="signature">
+                yours, always <small>mero panda</small>
+            </div>
+
+            <!-- final heart line -->
+            <div class="heart-footer">
+                <span>💖</span> 4 ever & always <span>💖</span>
+            </div>
+
+            <!-- tiny note -->
+            <div style="text-align: center; margin-top: 1rem; font-size: 1.1rem; color: #a56253;">
+                ⭐ my lovely future wife ⭐
+            </div>
+
+            <!-- back to envelope button (inside letter page) -->
+            <div class="back-wrapper">
+                <button class="back-btn" id="backToEnvelopeBtn">💌 back to envelope 💌</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const openBtn = document.getElementById('openLetterBtn');
+            const backBtn = document.getElementById('backToEnvelopeBtn');
+
+            // open letter: hide page1, show page2
+            openBtn.addEventListener('click', function() {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                // smooth scroll to top of new page
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // back to envelope: hide page2, show page1
+            backBtn.addEventListener('click', function() {
+                page2.classList.add('hidden');
+                page1.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+</body>
+</html>
